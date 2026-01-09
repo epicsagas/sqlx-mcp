@@ -10,7 +10,7 @@ repository = "https://github.com/epicsagas/sqlx-mcp"
 homepage = "https://github.com/epicsagas/sqlx-mcp"
 documentation = "https://docs.rs/sqlx-mcp"
 readme = "README.md"
-keywords = ["mcp", "sqlx", "database", "ai", "claude", "mysql", "postgresql", "mariadb", "sqlite"]
+keywords = ["mcp", "database", "sql", "mysql", "postgresql"]
 categories = ["database", "command-line-utilities", "development-tools"]
 exclude = [
     ".github/*",

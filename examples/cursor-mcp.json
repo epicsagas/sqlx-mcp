@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sqlx": {
+      "command": "{{BINARY_PATH}}",
+      "env": {
+        "SQLX_MCP_CONFIG": "{{CONFIG_PATH}}",
+        "RUST_LOG": "info"
+      }
+    }
+  }
+}

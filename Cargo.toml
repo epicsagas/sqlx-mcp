@@ -1,0 +1,71 @@
+[package]
+name = "sqlx-mcp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "SQLx MCP Server - Secure multi-database CRUD operations via Model Context Protocol"
+license = "Apache-2.0"
+authors = ["epicsagas <wowinno@gmail.com>"]
+repository = "https://github.com/epicsagas/sqlx-mcp"
+homepage = "https://github.com/epicsagas/sqlx-mcp"
+documentation = "https://docs.rs/sqlx-mcp"
+readme = "README.md"
+keywords = ["mcp", "sqlx", "database", "ai", "claude", "mysql", "postgresql", "mariadb", "sqlite"]
+categories = ["database", "command-line-utilities", "development-tools"]
+exclude = [
+    ".github/*",
+    ".gitignore",
+    "tests/*",
+]
+
+[dependencies]
+# MCP SDK (latest stable)
+rmcp = { version = "0.12", features = ["server", "transport-io", "macros"] }
+
+# JSON Schema support (must match rmcp's schemars version)
+schemars = "1"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Database (MySQL, PostgreSQL, SQLite)
+sqlx = { version = "0.8", features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "mysql",
+    "postgres",
+    "sqlite",
+    "json",
+    "chrono",
+    "uuid",
+] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Environment
+dotenvy = "0.15"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Tracing/Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Security
+secrecy = { version = "0.10", features = ["serde"] }
+zeroize = "1"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+dialoguer = "0.12.0"
+dirs = "6"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

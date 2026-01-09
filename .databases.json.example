@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "databases": [
+    {
+      "name": "mysql_main",
+      "engine": "mysql",
+      "host": "localhost",
+      "port": 3306,
+      "username": "root",
+      "password": "your_password",
+      "database": "myapp",
+      "ssl_mode": "preferred",
+      "max_connections": 5,
+      "min_connections": 1,
+      "connect_timeout_secs": 30
+    },
+    {
+      "name": "postgres_analytics",
+      "engine": "postgres",
+      "host": "localhost",
+      "port": 5432,
+      "username": "postgres",
+      "password": "your_password",
+      "database": "analytics",
+      "ssl_mode": "preferred",
+      "max_connections": 5,
+      "min_connections": 1,
+      "connect_timeout_secs": 30
+    },
+    {
+      "name": "sqlite_cache",
+      "engine": "sqlite",
+      "path": "/var/data/cache.db",
+      "max_connections": 1
+    },
+    {
+      "name": "sqlite_memory",
+      "engine": "sqlite",
+      "path": ":memory:",
+      "max_connections": 1
+    }
+  ],
+  "default_connection": "mysql_main"
+}
